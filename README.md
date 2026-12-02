@@ -1,7 +1,15 @@
 # Cross-Disaster Building Damage Assessment
 
-COMPSCI 760 (University of Auckland), Group G6: Nicholas Coetzee, Balamurali Ragupathi,
-Saketh Sudhirkumar Krishnapai, Kanishka Singh, Zixuan Huang.
+A deep learning study of whether models trained on satellite imagery of past disasters can assess building damage in a new type of disaster, and whether modelling neighbouring buildings as a graph helps.
+
+## Key Findings
+
+- **Graphs didn't help transfer:** no graph architecture beat a matched no-graph baseline on unseen disaster types
+- **Oversmoothing confirmed:** message passing significantly worsened predictions at damage boundaries, as predicted in advance, on every held-out disaster
+- **Learned gate tracks domain shift:** a learned gate relied less on neighbouring buildings when tested on unseen disasters, but didn't turn that into better accuracy
+- **Domain shift dominates:** models trained within a single disaster beat cross-disaster models by about 0.12 macro-F1, despite using 5× less data
+
+## Approach
 
 Can a building-damage classifier trained on five xBD disaster types classify damage in a
 sixth it has never seen, and does a graph over neighbouring buildings help? We train a
@@ -130,3 +138,9 @@ stopping), the metrics and the analysis scripts.
 - Libraries: PyTorch, torchvision, NumPy, SciPy (`scipy.spatial.Delaunay`), pandas, Pillow.
 - Generative AI (Claude, Anthropic) assisted with drafting and debugging code, as declared in
   our presentations. Design decisions, experiments and analysis are the group's own.
+
+## About
+
+Group university project in machine learning, 2026.
+
+Group members: Nicholas Coetzee, Balamurali Ragupathi, Saketh Sudhirkumar Krishnapai, Kanishka Singh, Zixuan Huang
